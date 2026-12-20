@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTHMAN 30</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d19;color:white;font-family:Arial}
+header{padding:25px;text-align:center;background:linear-gradient(135deg,#101d42,#153c80)}
+h1{font-size:38px;color:#48a6ff;margin:10px}
+header p{color:#c8d8f5}
+nav{display:flex;justify-content:center;gap:10px;padding:15px;flex-wrap:wrap}
+button{background:#1765c5;color:white;border:0;padding:12px 20px;border-radius:12px;font-size:15px;cursor:pointer}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:#151e31;padding:22px;margin:15px 0;border-radius:17px;border:1px solid #293b5d}
+.card h2{color:#53aaff}
+#question{font-size:20px;line-height:1.8}
+.answer{display:block;width:100%;margin:10px 0;text-align:right;background:#263650}
+#result{color:#56e6a0;font-size:19px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8294b5}
+</style>
+</head>
+<body>
+<header>
+<h1>OTHMAN 30</h1>
+<p>عالم التحديات والإبداع ⚡</p>
+</header>
+<nav>
+<button onclick="show('games')">التحديات</button>
+<button onclick="show('about')">من نحن</button>
+<button onclick="show('football')">كرة القدم</button>
+</nav>
+<main id="content">
+<div class="card">
+<h2>🔥 مرحباً بك في OTHMAN 30</h2>
+<p>اختبر معلوماتك وتحدى أصدقاءك في مجموعة من الأسئلة الصعبة.</p>
+<button onclick="start()">ابدأ التحدي</button>
+</div>
+<div class="card">
+<h2>🏆 تحدي الثلاثين</h2>
+<p>أسئلة متنوعة تختبر ذكاءك ومعلوماتك.</p>
+<button onclick="start()">العب الآن</button>
+</div>
+</main>
+<footer>© 2026 OTHMAN 30 | جميع الحقوق محفوظة</footer>
+<script>
+const questions=[
+{q:"ما العنصر الكيميائي الذي رمزه W؟",a:["التنغستن","الفضة","الذهب","النحاس"],c:0},
+{q:"كم عدد عظام جسم الإنسان البالغ تقريباً؟",a:["106","206","306","406"],c:1},
+{q:"ما عاصمة أستراليا؟",a:["سيدني","ملبورن","كانبيرا","بيرث"],c:2},
+{q:"من رسم لوحة الموناليزا؟",a:["بيكاسو","ليوناردو دافنشي","فان غوخ","مونيه"],c:1},
+{q:"ما أكبر كواكب المجموعة الشمسية؟",a:["الأرض","زحل","المشتري","المريخ"],c:2}
+];
+let index=0,score=0;
+function show(page){
+let c=document.getElementById("content");
+if(page==="about")c.innerHTML='<div class="card"><h2>من نحن؟</h2><p>OTHMAN 30 منصة ترفيهية للتحديات والألعاب والمعلومات.</p></div>';
+if(page==="football")c.innerHTML='<div class="card"><h2>⚽ كرة القدم</h2><p>قريباً: قسم أخبار كرة القدم ونتائج المباريات.</p></div>';
+if(page==="games")start();
+}
+function start(){
+index=0;score=0;render();
+}
+function render(){
+let q=questions[index];
+let c=document.getElementById("content");
+c.innerHTML='<div class="card"><h2>🔥 السؤال '+(index+1)+' / '+questions.length+'</h2><p id="question">'+q.q+'</p><div id="answers"></div><p id="result"></p></div>';
+q.a.forEach((a,i)=>{
+let b=document.createElement("button");
+b.className="answer";b.textContent=a;
+b.onclick=()=>{
+let r=document.getElementById("result");
+document.querySelectorAll(".answer").forEach(x=>x.disabled=true);
+if(i===q.c){score++;r.textContent="إجابة صحيحة! 🎉";}
+else r.textContent="إجابة خاطئة!";
+let next=document.createElement("button");
+next.textContent=index===questions.length-1?"النتيجة":"السؤال التالي";
+next.onclick=()=>{
+index++;
+if(index===questions.length){
+c.innerHTML='<div class="card"><h2>🏆 انتهى التحدي!</h2><h1>'+score+' / '+questions.length+'</h1><button onclick="start()">إعادة اللعب</button></div>';
+}else render();
+};
+c.querySelector(".card").appendChild(next);
+};
+document.getElementById("answers").appendChild(b);
+});
+}
+</script>
+</body>
+</html>
